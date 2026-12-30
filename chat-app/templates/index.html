@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>Documents assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Documents assistant</h1>
+    {% if user %}
+      <span>{{ user }}</span>
+      <button id="new" type="button">New chat</button>
+      <button id="logout" type="button">Sign out</button>
+    {% endif %}
+  </header>
+  <main>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if user %}
+      <ol id="log" aria-live="polite"></ol>
+      <form id="form">
+        <label for="message" class="hidden">Message</label>
+        <input id="message" autocomplete="off" maxlength="4000" placeholder="Ask about the team documents" required>
+        <button type="submit">Send</button>
+      </form>
+    {% else %}
+      <p><a class="button" href="{{ url_for('login') }}">Sign in with Microsoft</a></p>
+    {% endif %}
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
